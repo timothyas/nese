@@ -1,5 +1,5 @@
 forecast:
-  store_dir: runs/v1.75/inference-validation-0.125
+  store_dir: runs/v1.75/inference-validation-0.000
 verification:
   dataset: ../all-altimeter/anemoi-hpx8-24h/dataset.zarr
   observations:
