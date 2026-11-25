@@ -1,7 +1,7 @@
 #!/bin/bash -l
 
 #SBATCH --account=nn2993k
-#SBATCH --job-name=inference-v1.95
+#SBATCH --job-name=inference-v1.75-0.125
 #SBATCH --output=slurm/%x-%j.out
 #SBATCH --partition=accel
 #SBATCH --qos=devel
@@ -41,12 +41,12 @@ srun --ntasks=1 apptainer exec --nv --bind /cluster --pwd "$PWD" \
     "$NESE_ANEMOI_SIF" \
     mpirun -n "$NRANKS" --oversubscribe --bind-to none nese-inference run inference.validation.yaml
 
-srun --ntasks=1 apptainer exec --nv --bind /cluster --pwd "$PWD" \
-    --env OMP_NUM_THREADS="$THREADS" \
-    --env OMPI_MCA_plm=isolated \
-    --env OMPI_MCA_ras=^slurm \
-    --env PRTE_MCA_ras=^slurm \
-    --env OMPI_MCA_pml=ob1 \
-    --env OMPI_MCA_btl=self,vader \
-    "$NESE_ANEMOI_SIF" \
-    mpirun -n "$NRANKS" --oversubscribe --bind-to none nese-inference run inference.2015.yaml
+#srun --ntasks=1 apptainer exec --nv --bind /cluster --pwd "$PWD" \
+#    --env OMP_NUM_THREADS="$THREADS" \
+#    --env OMPI_MCA_plm=isolated \
+#    --env OMPI_MCA_ras=^slurm \
+#    --env PRTE_MCA_ras=^slurm \
+#    --env OMPI_MCA_pml=ob1 \
+#    --env OMPI_MCA_btl=self,vader \
+#    "$NESE_ANEMOI_SIF" \
+#    mpirun -n "$NRANKS" --oversubscribe --bind-to none nese-inference run inference.2015.yaml

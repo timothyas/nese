@@ -1,7 +1,7 @@
 #!/bin/bash -l
 
 #SBATCH --account=nn2993k
-#SBATCH --job-name=verify-v1.95
+#SBATCH --job-name=verify-v1.75-0.125
 #SBATCH --output=slurm/%x-%j.out
 #SBATCH --partition=small
 #SBATCH --qos=devel
@@ -23,11 +23,11 @@ module purge
 module use /cluster/projects/nn2993k/timith/sw/modules
 module load nese
 
-nese-verify plot-loss training.yaml
+#nese-verify plot-loss training.yaml
 srun nese-verify metrics verify.validation.yaml
 # no persistence-metrics
 
-python plot_metrics.py
-python plot_extremes.py
+#python plot_metrics.py
+#python plot_extremes.py
 
-srun nese-verify movie verify.2015.yaml
+#srun nese-verify movie verify.2015.yaml
