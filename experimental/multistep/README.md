@@ -147,4 +147,16 @@ Still to do: address the rippling.
 * Other constraints?
 
 
+## Observation Availbility Sensitivity
 
+In general, for a fixed training mask fraction errors decrease, but approaches
+diminishing returns...
+The relationship is not linear, but I would need to evaluate more points before
+claiming whether or not it decays exponentially.
+
+With a fixed inference fraction, errors decrease as well in a similar way.
+However, it seems like, for example, it is more important to run inference with
+more observations than train with more.
+That is, for a fixed inference fraction, the error is not to different between
+training mask fractions of 0.25 and 0.75, whereas changing these at inference
+time seemed to have a bigger impact.
